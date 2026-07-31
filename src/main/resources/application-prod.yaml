@@ -3,10 +3,10 @@ spring:
     name: Store_NotificationService
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/omsdb-prod
-    username: postgres
-    password: password
-    driver-class-name: org.postgresql.Driver
+    url: ${cloud-oms-db-url}
+    username: ${cloud-oms-db-username}
+    password: ${cloud-oms-db-password}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
 
   keyvault:
     secret:

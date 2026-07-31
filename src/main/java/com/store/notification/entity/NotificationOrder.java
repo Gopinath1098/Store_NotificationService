@@ -1,7 +1,6 @@
 package com.store.notification.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -10,7 +9,7 @@ import java.time.format.DateTimeFormatter;
 @Entity
 @Data
 @Table(name = "notification")
-public class Notification {
+public class NotificationOrder {
 
     @Id
     @Column(length = 12)   // must fit your DB definition

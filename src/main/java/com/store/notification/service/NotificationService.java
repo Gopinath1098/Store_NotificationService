@@ -8,12 +8,10 @@ import com.sendgrid.SendGrid;
 import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
-import com.store.notification.entity.Notification;
-import com.store.notification.repository.NotificationRepo;
+import com.store.notification.entity.NotificationOrder;
+import com.store.notification.repository.NotificationOrderRepo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -25,10 +23,10 @@ public class NotificationService {
 
     private final SendGrid sendGrid;
 
-    private final NotificationRepo repo;
+    private final NotificationOrderRepo repo;
 
     public NotificationService(
-            @Value("${sendgrid.api-key}") String apiKey, NotificationRepo repo) {
+            @Value("${sendgrid.api-key}") String apiKey, NotificationOrderRepo repo) {
 
         this.sendGrid = new SendGrid(apiKey);
         log.info("{}",apiKey);
@@ -69,9 +67,9 @@ public class NotificationService {
 
     }
 
-    public void addNotificationDetails(OrderDTO orderDTO){
+    public void addNotificationOrderDetails(OrderDTO orderDTO){
 
-        Notification entity = new Notification();
+        NotificationOrder entity = new NotificationOrder();
 
         entity.setOrderId(orderDTO.getOrderId());
 

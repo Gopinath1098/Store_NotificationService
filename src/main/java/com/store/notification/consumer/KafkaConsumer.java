@@ -28,7 +28,7 @@ public class KafkaConsumer {
 
         log.info("{}",event);
 
-        emailService.addNotificationDetails(event);
+        emailService.addNotificationOrderDetails(event);
 
         emailService.sendOrderConfirmation(event);
 
