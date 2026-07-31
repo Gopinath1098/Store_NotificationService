@@ -1,8 +1,8 @@
-package com.notification.NotificationService.Controller;
+package com.store.notification.controller;
 
 
-import com.notification.NotificationService.Service.NotificationService;
-import com.notification.NotificationService.event.OrderPlacedEvent;
+import com.store.notification.service.NotificationService;
+import com.store.notification.dto.OrderDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +21,7 @@ public class NotificationController {
 
     @PostMapping("/email")
     public ResponseEntity<String> sendEmail(
-            @Valid @RequestBody OrderPlacedEvent event) throws IOException {
+            @Valid @RequestBody OrderDTO event) throws IOException {
 
         notificationService.sendOrderConfirmation(event);
 

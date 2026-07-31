@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: Store_NotificationService
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/omsdb-prod
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  keyvault:
+    secret:
+      property-sources:
+        - endpoint: https://cloud-oms-prod.vault.azure.net/
+
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: "*"
+
+    endpoint:
+      health:
+        show-details: always
+
+  kafka:
+    admin:
+      auto-create: false
+    bootstrap-servers: pkc-7prvp.centralindia.azure.confluent.cloud:9092
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: PLAIN
+      sasl.jaas.config: org.apache.kafka.common.security.plain.PlainLoginModule required username="${store-kafka-username}" password="${store-kafka-password}";
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+    consumer:
+      group-id: notification-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.value.default.type: com.store.notification.dto.OrderDTO
+        spring.json.trusted.packages: com.store.notification.dto
+
+sendgrid:
+  api-key: "${SENDGRID-API-KEY}"
+
+notification:
+  topic-name: order-notification

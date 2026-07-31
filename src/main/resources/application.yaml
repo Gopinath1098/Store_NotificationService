@@ -1,28 +1,20 @@
 spring:
   application:
-    name: NotificationService
+    name: Store_NotificationService
 
-  kafka:
-    bootstrap-servers: localhost:9092
+  profiles:
+    active: local
 
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  jpa:
+    hibernate:
+      ddl-auto: update
 
-    consumer:
-      group-id: notification-group
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: "*"
 
-      properties:
-        spring:
-          json:
-            trusted:
-              packages: "*"
-
-sendgrid:
-  api-key: ${SENDGRID_API_KEY}
-
-notification:
-  topic-name: order-notification
+    endpoint:
+      health:
+        show-details: always

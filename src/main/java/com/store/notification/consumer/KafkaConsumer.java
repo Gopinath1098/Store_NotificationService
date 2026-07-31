@@ -1,7 +1,7 @@
-package com.notification.NotificationService.consumer;
+package com.store.notification.consumer;
 
-import com.notification.NotificationService.Service.NotificationService;
-import com.notification.NotificationService.event.OrderPlacedEvent;
+import com.store.notification.service.NotificationService;
+import com.store.notification.dto.OrderDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
@@ -22,11 +22,13 @@ public class KafkaConsumer {
             topics = "order-notification",
             groupId = "notification-group"
     )
-    public void consume(OrderPlacedEvent event) throws IOException {
+    public void consume(OrderDTO event) throws IOException {
 
         log.info("Received Event");
 
         log.info("{}",event);
+
+        emailService.addNotificationDetails(event);
 
         emailService.sendOrderConfirmation(event);
 

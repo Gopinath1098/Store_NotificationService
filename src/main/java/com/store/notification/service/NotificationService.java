@@ -1,15 +1,19 @@
-package com.notification.NotificationService.Service;
+package com.store.notification.service;
 
-import com.notification.NotificationService.dto.NotificationDTO;
-import com.notification.NotificationService.event.OrderPlacedEvent;
+import com.sendgrid.Response;
+import com.store.notification.dto.OrderDTO;
 import com.sendgrid.Method;
 import com.sendgrid.Request;
 import com.sendgrid.SendGrid;
 import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
+import com.store.notification.entity.Notification;
+import com.store.notification.repository.NotificationRepo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -21,16 +25,20 @@ public class NotificationService {
 
     private final SendGrid sendGrid;
 
+    private final NotificationRepo repo;
+
     public NotificationService(
-            @Value("${sendgrid.api-key}") String apiKey) {
+            @Value("${sendgrid.api-key}") String apiKey, NotificationRepo repo) {
 
         this.sendGrid = new SendGrid(apiKey);
+        log.info("{}",apiKey);
+        this.repo = repo;
     }
 
-    public void sendOrderConfirmation(OrderPlacedEvent event)
+    public void sendOrderConfirmation(OrderDTO event)
             throws IOException {
 
-        Email from = new Email("noreply@cloudoms.com");
+        Email from = new Email("smartgopi2917@gmail.com");
 
         Email to = new Email(event.getCustomerEmail());
 
@@ -43,11 +51,7 @@ public class NotificationService {
                         + ",\n\n"
                         + "Your order "
                         + event.getOrderId()
-                        + " has been placed successfully.\n"
-                        + "Product : "
-                        + event.getProductName()
-                        + "\nQuantity : "
-                        + event.getQuantity());
+                        + " has been placed successfully.\n");
 
         Mail mail = new Mail(from, subject, to, content);
 
@@ -59,7 +63,25 @@ public class NotificationService {
 
         request.setBody(mail.build());
 
-        sendGrid.api(request);
+        Response response = sendGrid.api(request);
+
+        log.info("Mail Trigger with status code: "+response.getStatusCode());
+
+    }
+
+    public void addNotificationDetails(OrderDTO orderDTO){
+
+        Notification entity = new Notification();
+
+        entity.setOrderId(orderDTO.getOrderId());
+
+        entity.setAmount(orderDTO.getTotalPrice());
+
+        repo.saveAndFlush(entity);
+
+        log.info("{}",entity);
+
+        log.info("Succefully added the details in Database");
 
     }
 

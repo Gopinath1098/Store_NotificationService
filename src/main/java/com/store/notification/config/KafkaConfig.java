@@ -1,4 +1,4 @@
-package com.notification.NotificationService.config;
+package com.store.notification.config;
 
 import org.apache.kafka.clients.admin.NewTopic;
 import org.springframework.context.annotation.Bean;

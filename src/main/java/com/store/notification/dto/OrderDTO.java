@@ -1,13 +1,11 @@
-package com.notification.NotificationService.event;
+package com.store.notification.dto;
 
 import lombok.Data;
 
 @Data
-public class OrderPlacedEvent {
+public class OrderDTO {
     private String orderId;
     private String customerEmail;
     private String customerName;
-    private String productName;
-    private int quantity;
     private double totalPrice;
 }
