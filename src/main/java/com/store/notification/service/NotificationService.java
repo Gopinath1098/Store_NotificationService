@@ -8,8 +8,11 @@ import com.sendgrid.SendGrid;
 import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
+import com.store.notification.dto.PaymentDTO;
 import com.store.notification.entity.NotificationOrder;
+import com.store.notification.entity.NotificationPayment;
 import com.store.notification.repository.NotificationOrderRepo;
+import com.store.notification.repository.NotificationPaymentRepo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -25,46 +28,97 @@ public class NotificationService {
 
     private final NotificationOrderRepo repo;
 
-    public NotificationService(
-            @Value("${sendgrid.api-key}") String apiKey, NotificationOrderRepo repo) {
+    private final NotificationPaymentRepo payrepo;
 
-        this.sendGrid = new SendGrid(apiKey);
-        log.info("{}",apiKey);
+    @Value("${notification.email.enabled}")
+    private boolean emailEnabled;
+
+    @Value("${sending-email-id")
+    private String email_id;
+
+    public NotificationService(
+            @Value("${sendgrid.api-key}") String apiKey, NotificationOrderRepo repo,NotificationPaymentRepo payrepo) {
+
+        if (apiKey==null || apiKey == "local" || apiKey.isBlank()) {
+            this.sendGrid = null;
+            log.info("SendGrid is disabled.");
+        } else {
+            this.sendGrid = new SendGrid(apiKey);
+            log.info("{}",apiKey);
+            log.info("SendGrid initialized.");
+        }
         this.repo = repo;
+        this.payrepo = payrepo;
     }
+
 
     public void sendOrderConfirmation(OrderDTO event)
             throws IOException {
+        if(emailEnabled){
+            Email from = new Email("smartgopi2917@gmail.com");
 
-        Email from = new Email("smartgopi2917@gmail.com");
+            Email to = new Email(event.getCustomerEmail());
 
-        Email to = new Email(event.getCustomerEmail());
+            String subject = "Order Confirmation";
 
-        String subject = "Order Confirmation";
+            Content content = new Content(
+                    "text/plain",
+                    "Hi "
+                            + event.getCustomerName()
+                            + ",\n\n"
+                            + "Your order "
+                            + event.getOrderId()
+                            + " has been placed successfully.\n");
 
-        Content content = new Content(
-                "text/plain",
-                "Hi "
-                        + event.getCustomerName()
-                        + ",\n\n"
-                        + "Your order "
-                        + event.getOrderId()
-                        + " has been placed successfully.\n");
+            Mail mail = new Mail(from, subject, to, content);
 
-        Mail mail = new Mail(from, subject, to, content);
+            Request request = new Request();
 
-        Request request = new Request();
+            request.setMethod(Method.POST);
 
-        request.setMethod(Method.POST);
+            request.setEndpoint("mail/send");
 
-        request.setEndpoint("mail/send");
+            request.setBody(mail.build());
 
-        request.setBody(mail.build());
+            Response response = sendGrid.api(request);
 
-        Response response = sendGrid.api(request);
+            log.info("Mail Trigger with status code: "+response.getStatusCode());
+        }else log.info("Mail Trigger is disabled");
+    }
 
-        log.info("Mail Trigger with status code: "+response.getStatusCode());
 
+    public void sendPaymentConfirmation(PaymentDTO event)
+            throws IOException {
+        if(emailEnabled){
+            Email from = new Email(email_id);
+
+            Email to = new Email(event.getCustomerEmail());
+
+            String subject = "Order Confirmation";
+
+            Content content = new Content(
+                    "text/plain",
+                    "Hi "
+                            + event.getCustomerName()
+                            + ",\n\n"
+                            + "Your Payment for Order with"
+                            + event.getOrderId()
+                            + " has been placed successfully.\n");
+
+            Mail mail = new Mail(from, subject, to, content);
+
+            Request request = new Request();
+
+            request.setMethod(Method.POST);
+
+            request.setEndpoint("mail/send");
+
+            request.setBody(mail.build());
+
+            Response response = sendGrid.api(request);
+
+            log.info("Mail Trigger with status code: "+response.getStatusCode());
+        }else log.info("Mail Trigger is disabled");
     }
 
     public void addNotificationOrderDetails(OrderDTO orderDTO){
@@ -76,6 +130,26 @@ public class NotificationService {
         entity.setAmount(orderDTO.getTotalPrice());
 
         repo.saveAndFlush(entity);
+
+        log.info("{}",entity);
+
+        log.info("Succefully added the details in Database");
+
+    }
+
+    public void addNotificationPaymentDetails(PaymentDTO paymentDTO){
+
+        NotificationPayment entity = new NotificationPayment();
+
+        entity.setOrderId(paymentDTO.getOrderId());
+
+        entity.setAmount(paymentDTO.getAmount());
+
+        entity.setCustomerEmail(paymentDTO.getCustomerEmail());
+
+        entity.setPaymentMethod(paymentDTO.getPaymentMethod());
+
+        payrepo.saveAndFlush(entity);
 
         log.info("{}",entity);
 

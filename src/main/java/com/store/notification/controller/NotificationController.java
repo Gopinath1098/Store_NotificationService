@@ -1,6 +1,7 @@
 package com.store.notification.controller;
 
 
+import com.store.notification.dto.PaymentDTO;
 import com.store.notification.service.NotificationService;
 import com.store.notification.dto.OrderDTO;
 import jakarta.validation.Valid;
@@ -19,11 +20,20 @@ public class NotificationController {
         this.notificationService = notificationService;
     }
 
-    @PostMapping("/email")
+    @PostMapping("/email/order")
     public ResponseEntity<String> sendEmail(
             @Valid @RequestBody OrderDTO event) throws IOException {
 
         notificationService.sendOrderConfirmation(event);
+
+        return ResponseEntity.ok("Notification sent successfully");
+    }
+
+    @PostMapping("/email/payment")
+    public ResponseEntity<String> sendEmail(
+            @Valid @RequestBody PaymentDTO event) throws IOException {
+
+        notificationService.sendPaymentConfirmation(event);
 
         return ResponseEntity.ok("Notification sent successfully");
     }

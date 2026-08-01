@@ -8,7 +8,7 @@ import java.time.format.DateTimeFormatter;
 
 @Entity
 @Data
-@Table(name = "notification")
+@Table(name = "orderNotification")
 public class NotificationOrder {
 
     @Id

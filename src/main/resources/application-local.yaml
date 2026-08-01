@@ -28,7 +28,16 @@ spring:
 
 
 sendgrid:
-  api-key: ${SENDGRID_API_KEY}
+  api-key: "local"
 
 notification:
   topic-name: order-notification
+  email:
+    enabled: false
+
+server:
+  port: 4444
+
+
+email:
+  id: "your-email.com"

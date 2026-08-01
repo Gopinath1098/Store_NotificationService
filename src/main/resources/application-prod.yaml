@@ -53,3 +53,8 @@ sendgrid:
 
 notification:
   topic-name: order-notification
+  email:
+    enabled: false
+
+email:
+  id: "${sending-email-id}"
