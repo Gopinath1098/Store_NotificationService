@@ -21,8 +21,7 @@ import java.util.UUID;
 public class NotificationPayment {
 
     @Id
-    @GeneratedValue
-    @UuidGenerator
+    @NotNull
     private String paymentId;
 
     @NotNull

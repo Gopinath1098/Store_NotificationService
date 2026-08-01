@@ -16,4 +16,13 @@ public class KafkaConfig {
                 .replicas(1)
                 .build();
     }
+
+    @Bean
+    public NewTopic paymentNotificationTopic() {
+        return TopicBuilder
+                .name("payment-notification")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
 }

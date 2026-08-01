@@ -7,5 +7,6 @@ import lombok.Data;
         private String orderId;
         private String customerEmail;
         private String customerName;
+        private String OrderStatus;
         private double totalPrice;
     }

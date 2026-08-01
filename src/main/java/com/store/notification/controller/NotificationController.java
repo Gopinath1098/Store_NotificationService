@@ -20,18 +20,32 @@ public class NotificationController {
         this.notificationService = notificationService;
     }
 
+    @GetMapping("/order/{id}")
+    public ResponseEntity<String> getNotificationOrderDetails(@PathVariable String id){
+        return ResponseEntity.ok(notificationService.getOrderDetails(id));
+    }
+
     @PostMapping("/email/order")
     public ResponseEntity<String> sendEmail(
             @Valid @RequestBody OrderDTO event) throws IOException {
+
+        notificationService.addNotificationOrderDetails(event);
 
         notificationService.sendOrderConfirmation(event);
 
         return ResponseEntity.ok("Notification sent successfully");
     }
 
+    @GetMapping("/payment/{id}")
+    public ResponseEntity<String> getNotificationPaymentDetails(@PathVariable String id){
+        return ResponseEntity.ok(notificationService.getPaymentDetails(id));
+    }
+
     @PostMapping("/email/payment")
     public ResponseEntity<String> sendEmail(
             @Valid @RequestBody PaymentDTO event) throws IOException {
+
+        notificationService.addNotificationPaymentDetails(event);
 
         notificationService.sendPaymentConfirmation(event);
 

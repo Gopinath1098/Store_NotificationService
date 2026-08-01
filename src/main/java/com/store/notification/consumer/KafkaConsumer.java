@@ -1,5 +1,6 @@
 package com.store.notification.consumer;
 
+import com.store.notification.dto.PaymentDTO;
 import com.store.notification.service.NotificationService;
 import com.store.notification.dto.OrderDTO;
 import lombok.extern.slf4j.Slf4j;
@@ -19,9 +20,7 @@ public class KafkaConsumer {
     }
 
     @KafkaListener(
-            topics = "order-notification",
-            groupId = "notification-group"
-    )
+            topics = "${notification.topics.order-notification}")
     public void consume(OrderDTO event) throws IOException {
 
         log.info("Received Event");
@@ -31,6 +30,20 @@ public class KafkaConsumer {
         emailService.addNotificationOrderDetails(event);
 
         emailService.sendOrderConfirmation(event);
+
+    }
+
+    @KafkaListener(
+            topics = "${notification.topics.payment-notification}")
+    public void consume(PaymentDTO event) throws IOException {
+
+        log.info("Received Event");
+
+        log.info("{}",event);
+
+        emailService.addNotificationPaymentDetails(event);
+
+        emailService.sendPaymentConfirmation(event);
 
     }
 

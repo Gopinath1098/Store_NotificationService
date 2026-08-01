@@ -2,6 +2,7 @@ package com.store.notification.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -11,12 +12,9 @@ import java.time.format.DateTimeFormatter;
 @Table(name = "orderNotification")
 public class NotificationOrder {
 
-    @Id
-    @Column(length = 12)   // must fit your DB definition
-    private String id;
-
     private Double amount;
 
+    @Id
     @Column(name = "order_id")
     private String orderId;
 
@@ -28,8 +26,6 @@ public class NotificationOrder {
 
     @PrePersist
     public void prePersist() {
-            this.id = LocalDateTime.now()
-                    .format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }

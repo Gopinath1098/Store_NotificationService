@@ -44,7 +44,6 @@ public class NotificationService {
             log.info("SendGrid is disabled.");
         } else {
             this.sendGrid = new SendGrid(apiKey);
-            log.info("{}",apiKey);
             log.info("SendGrid initialized.");
         }
         this.repo = repo;
@@ -61,14 +60,32 @@ public class NotificationService {
 
             String subject = "Order Confirmation";
 
-            Content content = new Content(
-                    "text/plain",
-                    "Hi "
-                            + event.getCustomerName()
-                            + ",\n\n"
-                            + "Your order "
-                            + event.getOrderId()
-                            + " has been placed successfully.\n");
+            String status = event.getOrderStatus();
+
+            Content content = null;
+
+            if(status.equalsIgnoreCase("created")) {
+                content = new Content(
+                        "text/plain",
+                        "Hi "
+                                + event.getCustomerName()
+                                + ",\n\n"
+                                + "Your order "
+                                + event.getOrderId()
+                                + " has been placed successfully.\n");
+
+            }else{
+                content = new Content(
+                        "text/plain",
+                        "Hi "
+                                + event.getCustomerName()
+                                + ",\n\n"
+                                + "Your order "
+                                + event.getOrderId()
+                                + " has been placed Completed.\n"
+                                + "Thanks for Shopping with us!");
+
+                }
 
             Mail mail = new Mail(from, subject, to, content);
 
@@ -141,6 +158,8 @@ public class NotificationService {
 
         NotificationPayment entity = new NotificationPayment();
 
+        entity.setPaymentId(paymentDTO.getPaymentId());
+
         entity.setOrderId(paymentDTO.getOrderId());
 
         entity.setAmount(paymentDTO.getAmount());
@@ -155,6 +174,14 @@ public class NotificationService {
 
         log.info("Succefully added the details in Database");
 
+    }
+
+    public String getOrderDetails(String orderid){
+        return repo.findById(orderid).orElseThrow(()->new RuntimeException("OrderId not Found")).toString();
+    }
+
+    public String getPaymentDetails(String paymentid){
+        return payrepo.findById(paymentid).orElseThrow(()->new RuntimeException("paymentId not Found")).toString();
     }
 
 }

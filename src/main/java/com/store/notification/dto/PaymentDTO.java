@@ -14,7 +14,6 @@ public class PaymentDTO {
 
     private String paymentId;
     private String orderId;
-    private String customerId;
     private String customerName;
     private String customerEmail;
 
@@ -23,6 +22,4 @@ public class PaymentDTO {
 
     // SUCCESS, FAILED
     private String paymentStatus;
-
-    private LocalDateTime paymentTime;
 }
