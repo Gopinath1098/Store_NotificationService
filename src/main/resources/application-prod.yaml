@@ -14,10 +14,24 @@ spring:
     password: ${cloud-oms-db-password}
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
 
-  keyvault:
-    secret:
-      property-sources:
-        - endpoint: https://cloud-oms-prod.vault.azure.net/
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+
+  cloud:
+    azure:
+      keyvault:
+        secret:
+          property-sources:
+            - endpoint: https://cloud-oms-prod.vault.azure.net/
+      credential:
+        client-id: ${AZURE_CLIENT_ID}
+        tenant-id: ${AZURE_TENANT_ID}
+        client-secret: ${AZURE_CLIENT_SECRET}
 
   management:
     endpoints:
@@ -64,3 +78,4 @@ notification:
 
 email:
   id: "${sending-email-id}"
+

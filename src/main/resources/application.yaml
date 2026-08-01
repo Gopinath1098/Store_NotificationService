@@ -3,7 +3,7 @@ spring:
     name: Store_NotificationService
 
   profiles:
-    active: local
+    active: prod
 
   jpa:
     hibernate:
@@ -18,3 +18,5 @@ spring:
     endpoint:
       health:
         show-details: always
+
+

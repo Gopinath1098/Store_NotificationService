@@ -33,7 +33,7 @@ public class NotificationService {
     @Value("${notification.email.enabled}")
     private boolean emailEnabled;
 
-    @Value("${sending-email-id")
+    @Value("${email.id}")
     private String email_id;
 
     public NotificationService(
@@ -54,7 +54,10 @@ public class NotificationService {
     public void sendOrderConfirmation(OrderDTO event)
             throws IOException {
         if(emailEnabled){
-            Email from = new Email("smartgopi2917@gmail.com");
+
+            log.info("Sending email id: {}",email_id);
+
+            Email from = new Email(email_id);
 
             Email to = new Email(event.getCustomerEmail());
 
@@ -107,11 +110,14 @@ public class NotificationService {
     public void sendPaymentConfirmation(PaymentDTO event)
             throws IOException {
         if(emailEnabled){
+
+            log.info("Sending email id: {}",email_id);
+
             Email from = new Email(email_id);
 
             Email to = new Email(event.getCustomerEmail());
 
-            String subject = "Order Confirmation";
+            String subject = "Payment Confirmation";
 
             Content content = new Content(
                     "text/plain",
