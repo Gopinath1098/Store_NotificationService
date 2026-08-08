@@ -3,7 +3,7 @@ package com.store.notification.dto;
 import lombok.Data;
 
 @Data
-public class OrderDTO {
+public class OrderTemplateDTO {
     private String orderId;
     private String customerEmail;
     private String customerName;

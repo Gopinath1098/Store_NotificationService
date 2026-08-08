@@ -1,9 +1,9 @@
 package com.store.notification.controller;
 
 
-import com.store.notification.dto.PaymentDTO;
+import com.store.notification.dto.PaymenTemplatetDTO;
 import com.store.notification.service.NotificationService;
-import com.store.notification.dto.OrderDTO;
+import com.store.notification.dto.OrderTemplateDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +27,7 @@ public class NotificationController {
 
     @PostMapping("/email/order")
     public ResponseEntity<String> sendEmail(
-            @Valid @RequestBody OrderDTO event) throws IOException {
+            @Valid @RequestBody OrderTemplateDTO event) throws IOException {
 
         notificationService.addNotificationOrderDetails(event);
 
@@ -43,7 +43,7 @@ public class NotificationController {
 
     @PostMapping("/email/payment")
     public ResponseEntity<String> sendEmail(
-            @Valid @RequestBody PaymentDTO event) throws IOException {
+            @Valid @RequestBody PaymenTemplatetDTO event) throws IOException {
 
         notificationService.addNotificationPaymentDetails(event);
 

@@ -3,7 +3,7 @@ spring:
     name: Store_NotificationService
 
   profiles:
-    active: prod
+    active: local
 
   jpa:
     hibernate:

@@ -1,14 +1,14 @@
 package com.store.notification.service;
 
 import com.sendgrid.Response;
-import com.store.notification.dto.OrderDTO;
+import com.store.notification.dto.OrderTemplateDTO;
 import com.sendgrid.Method;
 import com.sendgrid.Request;
 import com.sendgrid.SendGrid;
 import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
-import com.store.notification.dto.PaymentDTO;
+import com.store.notification.dto.PaymenTemplatetDTO;
 import com.store.notification.entity.NotificationOrder;
 import com.store.notification.entity.NotificationPayment;
 import com.store.notification.repository.NotificationOrderRepo;
@@ -51,7 +51,7 @@ public class NotificationService {
     }
 
 
-    public void sendOrderConfirmation(OrderDTO event)
+    public void sendOrderConfirmation(OrderTemplateDTO event)
             throws IOException {
         if(emailEnabled){
 
@@ -107,7 +107,7 @@ public class NotificationService {
     }
 
 
-    public void sendPaymentConfirmation(PaymentDTO event)
+    public void sendPaymentConfirmation(PaymenTemplatetDTO event)
             throws IOException {
         if(emailEnabled){
 
@@ -144,7 +144,7 @@ public class NotificationService {
         }else log.info("Mail Trigger is disabled");
     }
 
-    public void addNotificationOrderDetails(OrderDTO orderDTO){
+    public void addNotificationOrderDetails(OrderTemplateDTO orderDTO){
 
         NotificationOrder entity = new NotificationOrder();
 
@@ -160,7 +160,7 @@ public class NotificationService {
 
     }
 
-    public void addNotificationPaymentDetails(PaymentDTO paymentDTO){
+    public void addNotificationPaymentDetails(PaymenTemplatetDTO paymentDTO){
 
         NotificationPayment entity = new NotificationPayment();
 
