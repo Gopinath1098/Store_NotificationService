@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name="paymentNotification")
 @Data
-public class NotificationPayment {
+public class  NotificationPayment {
 
     @Id
     @NotNull
