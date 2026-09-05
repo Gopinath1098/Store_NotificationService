@@ -36,6 +36,7 @@ notification:
   topics:
     order-notification: order-notification
     payment-notification: payment-notification
+    update-notification: update-notification
 
   email:
     enabled: false

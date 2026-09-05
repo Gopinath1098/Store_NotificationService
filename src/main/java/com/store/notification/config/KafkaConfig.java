@@ -25,4 +25,14 @@ public class KafkaConfig {
                 .replicas(1)
                 .build();
     }
+
+    @Bean
+    public NewTopic updateNotificationTopic() {
+        return TopicBuilder
+                .name("update-notification")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
 }

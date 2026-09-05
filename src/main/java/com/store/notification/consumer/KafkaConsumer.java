@@ -47,4 +47,18 @@ public class KafkaConsumer {
 
     }
 
+    @KafkaListener(
+            topics = "${notification.topics.update-notification}")
+    public void consumeupdate(PaymenTemplatetDTO event) throws IOException {
+
+        log.info("Received Event");
+
+        log.info("{}",event);
+
+        emailService.addNotificationPaymentDetails(event);
+
+        emailService.sendPaymentConfirmation(event);
+
+    }
+
 }
